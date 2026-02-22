@@ -1,3 +1,5 @@
+"""SM-2 spaced repetition algorithm implementation."""
+
 from math import ceil
 from datetime import datetime, timedelta, timezone
 from random import uniform

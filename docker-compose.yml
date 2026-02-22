@@ -1,14 +1,15 @@
 services:
-  app:
+  woordjes:
     build: .
     ports:
-      - "8000:8000"
+      - "8501:8501"
     volumes:
-      - flashcard-data:/app/data
+      - woordjes_data:/app/data
     environment:
-      - SECRET_KEY=change-this-in-production
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-production}
       - DUCKDB_MEMORY_LIMIT=2GB
       - DUCKDB_THREADS=4
+    restart: unless-stopped
 
 volumes:
-  flashcard-data:
+  woordjes_data:

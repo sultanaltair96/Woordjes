@@ -1,137 +1,110 @@
-# Woordjes 🇳🇱
+# Woordjes — Streamlit Edition
 
 Master the 2000 most common Dutch words with science-backed spaced repetition.
+
+> This is the **Streamlit** branch — a standalone Python application with no separate frontend or backend. See the `main` branch for the FastAPI + React version.
 
 ## Feature Highlights
 
 - **2000 Core Words**: Comprehensive dataset of the most common Dutch words including translations, example sentences, and parts of speech.
 - **SM-2 Algorithm**: Leverages the SM-2 spaced repetition engine to optimize long-term retention and study efficiency.
-- **Versatile Study Modes**: Focus your learning with four distinct modes: New, Review, Due, and Difficult.
-- **Interactive Flashcards**: Fluid user interface featuring 3D flip animations for an engaging study experience.
+- **Versatile Study Modes**: Focus your learning with four distinct modes: New, Review, Mixed, and Difficult.
+- **Interactive Flashcards**: Beautiful card-based study interface with instant answer reveal and review grading.
 - **Native Pronunciation**: Integrated text-to-speech using the browser's Web Speech API for accurate Dutch pronunciation.
-- **Secure Authentication**: Multi-user support powered by JWT (JSON Web Tokens) for private progress tracking.
-- **Data-Driven Dashboard**: Visualize your progress with learning statistics, mastery levels, and daily streaks.
-- **Advanced Filtering**: Browse and filter the full word list by frequency, part of speech, or mastery status.
-- **Responsive Design**: Modern, mobile-friendly interface styled with a Dutch-inspired orange and deep blue theme.
-- **Docker Ready**: Fully containerized setup for seamless deployment across any environment.
+- **Secure Authentication**: Multi-user support with PBKDF2 password hashing for private progress tracking.
+- **Data-Driven Dashboard**: Visualize your progress with Plotly charts, learning statistics, mastery levels, and daily streaks.
+- **Advanced Filtering**: Browse and filter the full word list by frequency, part of speech, or mastery status with pagination.
+- **Dutch-Inspired Theme**: Orange and deep blue color palette with custom Streamlit theming.
+- **Docker Ready**: Single-container deployment for seamless setup.
 
 ## Tech Stack
 
-### Backend
-- **Python 3.12**: Core logic and processing.
-- **FastAPI 0.115**: High-performance modern web framework.
-- **DuckDB 1.1.3**: In-process analytical database for rapid data retrieval.
-- **Pydantic 2.9**: Strict data validation and settings management.
-- **python-jose**: JWT authentication and security.
-- **passlib + bcrypt**: Secure password hashing and verification.
-
-### Frontend
-- **React 19**: Modern UI library for component-based architecture.
-- **Vite 7**: Next-generation frontend tooling and fast HMR.
-- **React Router 7**: Declarative routing for single-page applications.
-- **Recharts 3.7**: Composable charting library for progress visualization.
-- **Lucide React**: Beautifully simple, consistent icon set.
-
-### Infrastructure
-- **Docker**: Multi-stage builds for optimized production images.
+- **Python 3.12**: Core language.
+- **Streamlit 1.36+**: Full-stack web framework for interactive data apps.
+- **DuckDB 1.1+**: In-process analytical database for rapid data retrieval.
+- **Plotly 5.18+**: Interactive charts for the dashboard.
+- **PBKDF2 (stdlib)**: Zero-dependency password hashing via `hashlib`.
 
 ## Quick Start — Local Development
 
 ### Prerequisites
-- Python 3.10+
-- Node.js 18+
 
-### Backend Setup
+- Python 3.10+
+
+### Setup
+
 ```bash
-cd backend
 python -m venv venv
 source venv/bin/activate  # On Windows use `venv\Scripts\activate`
 pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+streamlit run app.py
 ```
 
-### Frontend Setup
-In a separate terminal:
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Visit `http://localhost:5173` to start learning.
+Visit `http://localhost:8501` to start learning.
 
 ## Quick Start — Docker
 
-Deploy the entire stack with a single command:
+Deploy with a single command:
+
 ```bash
 docker compose up --build
 ```
-The application will be accessible at `http://localhost:8000`.
+
+The application will be accessible at `http://localhost:8501`.
 
 ## Project Structure
 
 ```text
 woordjes/
-├── backend/
-│   ├── app/
-│   │   ├── core/
-│   │   │   ├── auth.py          # JWT authentication utilities
-│   │   │   ├── config.py        # App configuration
-│   │   │   └── database.py      # DuckDB connection & schema
-│   │   ├── models/
-│   │   │   └── schemas.py       # Pydantic request/response models
-│   │   ├── routers/
-│   │   │   ├── auth.py          # Login & registration endpoints
-│   │   │   └── cards.py         # Flashcard study & review endpoints
-│   │   ├── services/
-│   │   │   ├── seeder.py        # Database seeder (2000 Dutch words)
-│   │   │   └── srs.py           # SM-2 spaced repetition engine
-│   │   └── main.py              # FastAPI app entry point
-│   ├── data/
-│   │   └── dutch_words.csv      # Seed data (2000 words)
-│   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   │   ├── api/                 # API client
-│   │   ├── components/          # Reusable UI components
-│   │   ├── context/             # React context (auth state)
-│   │   ├── pages/               # Page components
-│   │   └── styles/              # Global styles
-│   ├── package.json
-│   └── vite.config.js
-├── Dockerfile                   # Multi-stage build
+├── app.py                       # Main entry point (auth, navigation, CSS)
+├── core/
+│   ├── auth.py                  # PBKDF2 password hashing & verification
+│   ├── config.py                # Environment variables & paths
+│   ├── database.py              # DuckDB connection & schema initialization
+│   ├── seeder.py                # CSV word loader (2000 Dutch words)
+│   └── srs.py                   # SM-2 spaced repetition engine
+├── pages/
+│   ├── dashboard.py             # Learning stats, charts, quick actions
+│   ├── study.py                 # Flashcard study with review grading
+│   └── words.py                 # Filterable, paginated word browser
+├── data/
+│   └── dutch_words.csv          # Seed data (2000 words)
+├── .streamlit/
+│   └── config.toml              # Streamlit theme configuration
+├── requirements.txt
+├── Dockerfile
 ├── docker-compose.yml
 └── .gitignore
 ```
 
-## API Reference
+## Pages
 
-### Authentication
-- `POST /api/auth/register`: Register a new user.
-  - Body: `{username, password}`
-  - Returns: `{access_token, token_type, user_id, username}`
-- `POST /api/auth/login`: Authenticate and receive a token.
-  - Body: `{username, password}`
-  - Returns: `{access_token, token_type, user_id, username}`
+### Dashboard
 
-### Flashcards
-- `POST /api/cards/study`: Retrieve cards for a study session.
-  - Body: `{mode, limit, pos_filter, freq_min, freq_max}`
-  - Modes: `"new"`, `"review"`, `"mixed"`, `"difficult"`
-- `POST /api/cards/review`: Submit the result of a card review.
-  - Body: `{word_id, quality}`
-  - Qualities: `"again"`, `"hard"`, `"good"`, `"easy"`
-  - Returns: Updated SRS metadata (EF, interval, next review date).
-- `GET /api/cards/stats`: Fetch comprehensive learning statistics.
-  - Returns: `{total_words, words_learned, due_today, current_streak, ...}`
-- `GET /api/cards/words`: Paginated word browser with filters.
-  - Query Params: `pos`, `freq_min`, `freq_max`, `offset`, `limit`
+- **Stats cards**: Words learned, due today, retention rate, streak.
+- **Weekly activity chart**: Plotly bar chart of daily review counts.
+- **Quick actions**: One-click buttons to start any study mode.
+- **Word status**: Distribution of new, in-progress, and due words.
 
-### Health
-- `GET /api/health`: Basic connectivity and status check.
+### Study
+
+- **Mode selection**: Switch between New, Review, Mixed, and Difficult modes.
+- **Flashcard display**: Dutch word on front with frequency rank and example, English translation revealed on demand.
+- **Review grading**: Four quality buttons (Again, Hard, Good, Easy) that feed the SM-2 algorithm.
+- **Session summary**: Accuracy stats and per-card review details at session end.
+- **TTS pronunciation**: Browser-based Dutch text-to-speech on every card.
+
+### Word List
+
+- **Search**: Filter by Dutch or English text.
+- **Part of speech filter**: Dropdown with all available POS tags.
+- **Status filter**: New, Learning, or Learned.
+- **Paginated table**: 25 words per page with Previous/Next navigation.
+- **Word details**: Select any word to see full info, examples, and SRS progress.
 
 ## SM-2 Algorithm
 
-Woordjes utilizes the SuperMemo-2 (SM-2) algorithm to calculate optimal review intervals. This ensures that you are challenged at the exact moment your memory begins to fade.
+Woordjes utilizes the SuperMemo-2 (SM-2) algorithm to calculate optimal review intervals:
 
 - **Easiness Factor (EF)**: A multiplier that determines how quickly the interval between reviews grows.
 - **Interval**: The number of days until the next review.
@@ -141,16 +114,15 @@ Woordjes utilizes the SuperMemo-2 (SM-2) algorithm to calculate optimal review i
   - **Good (4)**: Standard interval progression, EF maintained.
   - **Easy (5)**: Maximum interval progression, EF increased.
 
-*Note: A ±5% fuzz factor is applied to all intervals to prevent large clusters of cards from falling due on the same day.*
+*A ±5% fuzz factor is applied to all intervals to prevent clustering.*
 
 ## Environment Variables
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `SECRET_KEY` | Key for signing JWT tokens | `dev-secret-key-...` |
+| `SECRET_KEY` | Key for password hashing salt | `dev-secret-key-...` |
 | `DUCKDB_MEMORY_LIMIT` | RAM allocation for DuckDB | `2GB` |
 | `DUCKDB_THREADS` | Thread count for DuckDB | `4` |
-| `VITE_API_URL` | Frontend API base endpoint | `/api` |
 
 ## License
 

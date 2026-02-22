@@ -1,12 +1,15 @@
+"""Seed the words table from the CSV file."""
+
 import csv
 from pathlib import Path
 
 import duckdb
 
-from app.core.config import SEED_CSV_PATH
+from core.config import SEED_CSV_PATH
 
 
 def seed_words(con: duckdb.DuckDBPyConnection) -> int:
+    """Load Dutch words from CSV into the words table. Skips if already populated."""
     count = con.execute("SELECT COUNT(*) FROM words").fetchone()[0]
     if count > 0:
         return count
