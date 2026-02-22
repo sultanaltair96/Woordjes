@@ -1,0 +1,14 @@
+node_modules
+venv
+__pycache__
+*.pyc
+*.duckdb
+*.duckdb.wal
+.git
+frontend/dist
+frontend/node_modules
+nld.txt
+nld-eng.zip
+dutch_words_raw.txt
+generate_dutch_csv.py
+_about.txt

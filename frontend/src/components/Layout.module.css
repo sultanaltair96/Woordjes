@@ -1,0 +1,119 @@
+.navbar {
+  background: white;
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-4) 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: var(--font-size-xl);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.navLinks {
+  display: flex;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.link {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.link:hover, .activeLink {
+  color: var(--color-primary);
+}
+
+.userSection {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.username {
+  font-weight: 500;
+  display: none;
+}
+
+.logoutBtn {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.logoutBtn:hover {
+  color: var(--color-danger);
+}
+
+.main {
+  padding: var(--space-8) 0;
+  min-height: calc(100vh - 70px);
+}
+
+.mobileMenuBtn {
+  display: none;
+  font-size: 24px;
+  color: var(--color-text);
+}
+
+@media (min-width: 768px) {
+  .username {
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobileMenuBtn {
+    display: block;
+  }
+
+  .navLinks {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    flex-direction: column;
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    gap: var(--space-4);
+    box-shadow: var(--shadow-md);
+  }
+
+  .navLinks.open {
+    display: flex;
+  }
+
+  .userSection {
+    display: none; /* Hide user section in header on mobile, maybe move into menu? */
+  }
+  
+  .navLinks .userSectionMobile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      width: 100%;
+      border-top: 1px solid var(--color-border);
+      padding-top: var(--space-4);
+  }
+}
